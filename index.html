@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Weatherly - Responsive Weather Website</title>
+    <link rel="preconnect" href="https://api.open-meteo.com" />
+    <link rel="preconnect" href="https://geocoding-api.open-meteo.com" />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="weather-hero" aria-label="Current weather">
+        <nav class="topbar" aria-label="Weather controls">
+          <a class="brand" href="#" aria-label="Weatherly home">
+            <span class="brand-mark" aria-hidden="true">W</span>
+            <span>Weatherly</span>
+          </a>
+
+          <button class="icon-button" id="unitToggle" type="button" aria-label="Switch temperature unit">
+            <span id="unitLabel">F</span>
+          </button>
+        </nav>
+
+        <form class="search-panel" id="searchForm" autocomplete="off">
+          <label class="sr-only" for="cityInput">Search for a city</label>
+          <div class="search-box">
+            <svg aria-hidden="true" viewBox="0 0 24 24">
+              <path d="M10.8 18a7.2 7.2 0 1 1 5.1-2.1l4 4-1.4 1.4-4-4a7.2 7.2 0 0 1-3.7.7Zm0-2a5.2 5.2 0 1 0 0-10.4 5.2 5.2 0 0 0 0 10.4Z" />
+            </svg>
+            <input id="cityInput" name="city" type="search" placeholder="Search city or place" />
+            <button type="submit">Search</button>
+          </div>
+
+          <button class="ghost-button" id="locationButton" type="button">
+            <svg aria-hidden="true" viewBox="0 0 24 24">
+              <path d="M12 2.5a9.5 9.5 0 0 0-9.5 9.5H.5v2h2A9.5 9.5 0 0 0 12 23.5v-2A7.5 7.5 0 0 1 4.5 14h2v-2h-2A7.5 7.5 0 0 1 12 4.5v2h2v-2A7.5 7.5 0 0 1 21.5 12h-2v2h2A7.5 7.5 0 0 1 14 21.5v2a9.5 9.5 0 0 0 9.5-9.5h2v-2h-2A9.5 9.5 0 0 0 14 2.5v-2h-2v2Zm0 5.5a4 4 0 1 0 0 8 4 4 0 0 0 0-8Zm0 2a2 2 0 1 1 0 4 2 2 0 0 1 0-4Z" />
+            </svg>
+            Use my location
+          </button>
+        </form>
+
+        <div class="current-layout">
+          <div class="current-copy">
+            <p class="eyebrow" id="dateText">Today</p>
+            <h1 id="placeName">New York, United States</h1>
+            <p class="condition" id="conditionText">Clear sky</p>
+            <div class="temperature-row">
+              <span id="currentTemp">72</span>
+              <span id="currentUnit">deg F</span>
+            </div>
+          </div>
+
+          <div class="weather-art" id="weatherArt" aria-hidden="true">
+            <div class="sun"></div>
+            <div class="cloud cloud-one"></div>
+            <div class="cloud cloud-two"></div>
+            <div class="rain rain-one"></div>
+            <div class="rain rain-two"></div>
+            <div class="snow snow-one"></div>
+            <div class="snow snow-two"></div>
+          </div>
+        </div>
+
+        <div class="hero-stats" aria-label="Current weather details">
+          <article><span>Feels Like</span><strong id="feelsLike">72 deg</strong></article>
+          <article><span>Wind</span><strong id="windSpeed">7 mph</strong></article>
+          <article><span>Humidity</span><strong id="humidity">56%</strong></article>
+          <article><span>Rain Chance</span><strong id="rainChance">8%</strong></article>
+        </div>
+      </section>
+
+      <section class="content-grid">
+        <div class="panel hourly-panel">
+          <div class="panel-heading">
+            <div><p class="eyebrow">Next 24 Hours</p><h2>Hourly Forecast</h2></div>
+            <span class="status-pill" id="statusPill">Live data</span>
+          </div>
+          <div class="hourly-strip" id="hourlyList" aria-label="Hourly forecast"></div>
+        </div>
+
+        <div class="panel details-panel">
+          <div class="panel-heading"><div><p class="eyebrow">Conditions</p><h2>Weather Details</h2></div></div>
+          <div class="detail-grid">
+            <article><span>UV Index</span><strong id="uvIndex">4</strong></article>
+            <article><span>Pressure</span><strong id="pressure">1014 hPa</strong></article>
+            <article><span>Visibility</span><strong id="visibility">6 mi</strong></article>
+            <article><span>Sunrise</span><strong id="sunrise">6:04 AM</strong></article>
+          </div>
+        </div>
+
+        <div class="panel forecast-panel">
+          <div class="panel-heading"><div><p class="eyebrow">This Week</p><h2>7-Day Forecast</h2></div></div>
+          <div class="forecast-list" id="forecastList" aria-label="Seven day forecast"></div>
+        </div>
+
+        <div class="panel cities-panel">
+          <div class="panel-heading"><div><p class="eyebrow">Quick View</p><h2>Popular Cities</h2></div></div>
+          <div class="city-list">
+            <button type="button" data-city="London">London</button>
+            <button type="button" data-city="Tokyo">Tokyo</button>
+            <button type="button" data-city="Dubai">Dubai</button>
+            <button type="button" data-city="Sydney">Sydney</button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <script src="script.js"></script>
+  </body>
+</html>
